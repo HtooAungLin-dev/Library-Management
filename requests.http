@@ -1,0 +1,30 @@
+@host = http://localhost:5080
+
+POST {{host}}/api/libraries
+Content-Type: application/json
+
+{ "name": "Central Library", "address": "1 Main Street" }
+
+###
+POST {{host}}/api/books
+Content-Type: application/json
+
+{ "libraryId": 1, "title": "Clean Code", "author": "Robert C. Martin", "isbn": "9780132350884", "totalCopies": 2 }
+
+###
+POST {{host}}/api/members
+Content-Type: application/json
+
+{ "libraryId": 1, "fullName": "Test Member", "email": "test@example.com" }
+
+###
+POST {{host}}/api/loans
+Content-Type: application/json
+
+{ "bookId": 1, "memberId": 1, "days": 14 }
+
+###
+POST {{host}}/api/loans/1/return
+
+###
+GET {{host}}/api/loans?activeOnly=true
